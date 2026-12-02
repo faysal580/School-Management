@@ -5,6 +5,8 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
 import StudentAdd from './pages/StudentAdd';
+import Teachers from './pages/Teachers';
+import TeacherForm from './pages/TeacherForm';
 
 export default function App() {
   const { session, loading, tenant, t, signOut } = useApp();
@@ -31,6 +33,9 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="students" element={<Students />} />
           <Route path="students/new" element={<StudentAdd />} />
+          <Route path="teachers" element={<Teachers />} />
+          <Route path="teachers/new" element={<TeacherForm />} />
+          <Route path="teachers/:id/edit" element={<TeacherForm />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

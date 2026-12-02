@@ -13,7 +13,7 @@ interface NavItem {
 const NAV: NavItem[] = [
   { to: '/', label: 'dashboard', icon: '▦', ready: true },
   { to: '/students', label: 'students', icon: '🎓', ready: true },
-  { to: '/teachers', label: 'teachers', icon: '👩‍🏫', ready: false },
+  { to: '/teachers', label: 'teachers', icon: '👩‍🏫', ready: true },
   { to: '/attendance', label: 'attendance', icon: '✓', ready: false },
   { to: '/fees', label: 'fees', icon: '৳', ready: false },
   { to: '/payroll', label: 'payroll', icon: '₿', ready: false },
