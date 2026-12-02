@@ -33,6 +33,8 @@ const dict = {
   deactivate: { en: 'Deactivate', bn: 'নিষ্ক্রিয় করুন' },
   employment: { en: 'Employment type', bn: 'নিয়োগের ধরন' },
   orderNo: { en: 'Order No', bn: 'ক্রম' },
+  export: { en: 'Export', bn: 'এক্সপোর্ট' },
+  bulkImport: { en: 'Bulk Import / Update', bn: 'বাল্ক ইম্পোর্ট / আপডেট' },
   soon: { en: 'Coming soon', bn: 'শীঘ্রই আসছে' },
   totalStudents: { en: 'Active Students', bn: 'সক্রিয় শিক্ষার্থী' },
   totalStaff: { en: 'Teachers & Staff', bn: 'শিক্ষক ও কর্মচারী' },

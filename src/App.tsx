@@ -5,6 +5,7 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
 import StudentAdd from './pages/StudentAdd';
+import StudentBulk from './pages/StudentBulk';
 import Teachers from './pages/Teachers';
 import TeacherForm from './pages/TeacherForm';
 
@@ -33,6 +34,7 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="students" element={<Students />} />
           <Route path="students/new" element={<StudentAdd />} />
+          <Route path="students/bulk" element={<StudentBulk />} />
           <Route path="teachers" element={<Teachers />} />
           <Route path="teachers/new" element={<TeacherForm />} />
           <Route path="teachers/:id/edit" element={<TeacherForm />} />

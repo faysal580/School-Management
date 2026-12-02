@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
 import { label, useLookups } from '../lib/useLookups';
+import { downloadXlsx, fetchExportRows } from '../lib/studentExcel';
 
 interface Row {
   id: string;
@@ -21,6 +22,19 @@ export default function Students() {
   const [loading, setLoading] = useState(true);
   const [classId, setClassId] = useState('');
   const [text, setText] = useState('');
+  const [exporting, setExporting] = useState(false);
+
+  async function doExport() {
+    setExporting(true);
+    try {
+      const data = await fetchExportRows(year, classId || undefined);
+      if (data.length === 0) alert(t('noData'));
+      else await downloadXlsx(data, `students-${year}.xlsx`);
+    } catch (e: any) {
+      alert(e.message);
+    }
+    setExporting(false);
+  }
 
   useEffect(() => {
     setLoading(true);
@@ -67,8 +81,14 @@ export default function Students() {
             <option key={c.id} value={c.id}>{label(c, lang)}</option>
           ))}
         </select>
+        <button className="btn btn-ghost" disabled={exporting} onClick={doExport}>
+          ⬇ {exporting ? '…' : t('export')}
+        </button>
         {can('students.*') && (
-          <Link to="/students/new" className="btn btn-primary">+ {t('addStudent')}</Link>
+          <>
+            <Link to="/students/bulk" className="btn btn-ghost">⇪ {t('bulkImport')}</Link>
+            <Link to="/students/new" className="btn btn-primary">+ {t('addStudent')}</Link>
+          </>
         )}
       </div>
 
