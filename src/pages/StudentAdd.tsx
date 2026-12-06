@@ -1,3 +1,4 @@
+import { localToday } from '../lib/dates';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AuthContext';
@@ -74,7 +75,7 @@ export default function StudentAdd() {
         guardian1_name: f.father_name_en || null,
         guardian1_relation: 'Father',
         admitted_class_id: f.class_id,
-        admission_date: new Date().toISOString().slice(0, 10),
+        admission_date: localToday(),
       })
       .select('id')
       .single();

@@ -1,3 +1,4 @@
+import { localToday } from '../lib/dates';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AuthContext';
@@ -288,7 +289,7 @@ export default function StudentBulk() {
     }
 
     // final payloads
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localToday();
     out.forEach((p) => {
       if (p.errors.length) return;
       p.student = {

@@ -1,3 +1,4 @@
+import { localToday } from '../lib/dates';
 import { useEffect, useState } from 'react';
 import { useApp } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
@@ -26,7 +27,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (!tenant) return;
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localToday();
     (async () => {
       const [stu, staff, pres, abs, enr, rec] = await Promise.all([
         supabase.from('students').select('id', { count: 'exact', head: true }).eq('status', 'Active'),

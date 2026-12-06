@@ -14,7 +14,7 @@ const NAV: NavItem[] = [
   { to: '/', label: 'dashboard', icon: '▦', ready: true },
   { to: '/students', label: 'students', icon: '🎓', ready: true },
   { to: '/teachers', label: 'teachers', icon: '👩‍🏫', ready: true },
-  { to: '/attendance', label: 'attendance', icon: '✓', ready: false },
+  { to: '/attendance', label: 'attendance', icon: '✓', ready: true },
   { to: '/fees', label: 'fees', icon: '৳', ready: false },
   { to: '/payroll', label: 'payroll', icon: '₿', ready: false },
   { to: '/accounts', label: 'accounts', icon: '▤', ready: false },

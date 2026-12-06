@@ -7,6 +7,7 @@ import Students from './pages/Students';
 import StudentAdd from './pages/StudentAdd';
 import StudentBulk from './pages/StudentBulk';
 import Teachers from './pages/Teachers';
+import Attendance from './pages/Attendance';
 import TeacherForm from './pages/TeacherForm';
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="students/new" element={<StudentAdd />} />
           <Route path="students/bulk" element={<StudentBulk />} />
           <Route path="teachers" element={<Teachers />} />
+          <Route path="attendance" element={<Attendance />} />
           <Route path="teachers/new" element={<TeacherForm />} />
           <Route path="teachers/:id/edit" element={<TeacherForm />} />
           <Route path="*" element={<Navigate to="/" replace />} />
